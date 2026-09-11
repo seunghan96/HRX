@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# 실행 산출물
+results*/
+runs*/
+*.json
+*.log
+dataset/
+Time-Series-Library/
+
+# 환경
+.venv/
+venv/
+*.egg-info/
