@@ -147,12 +147,10 @@ pytest tests/
 ## Citation
 
 ```bibtex
-@article{lee2026hrx,
+@article{lee2026explaining,
   title={Explaining Time Series Forecasting with Horizon-Resolved Attribution},
-  author={Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Kang, Junhyeok and Han, Sangjun
-          and Yoo, Sungdong and Kim, Minjae and Lim, Tae Yoon and Kang, Dongwan
-          and Choi, Hwanil and Lee, Soonyoung and Ahn, Wonbin},
-  journal={arXiv preprint},
+  author={Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Kang, Junhyeok and Han, Sangjun and Yoo, Sungdong and Kim, Minjae and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and others},
+  journal={arXiv preprint arXiv:2609.12639},
   year={2026}
 }
 ```
