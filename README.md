@@ -1,6 +1,32 @@
-# HRX — Horizon-Resolved eXplanation
+<div align="center">
 
-**Explaining Time Series Forecasting with Horizon-Resolved Attribution**
+# Explaining Time Series Forecasting with Horizon-Resolved Attribution
+
+**HRX: Horizon-Resolved eXplanation**
+
+[![NeurIPS 2026 Workshop](https://img.shields.io/badge/NeurIPS%202026%20Workshop-XAI4Science-7b2cbf.svg)](https://arxiv.org/abs/2609.12639)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.12639-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.12639)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-red.svg)](https://arxiv.org/pdf/2609.12639)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Seunghan Lee, Jun Seo, Jaehoon Lee, Junhyeok Kang, Sangjun Han, Sungdong Yoo,<br>
+Minjae Kim, Tae Yoon Lim, Dongwan Kang, Hwanil Choi, Soonyoung Lee, Wonbin Ahn
+
+LG AI Research
+
+</div>
+
+Official code for the paper
+[*Explaining Time Series Forecasting with Horizon-Resolved Attribution*](https://arxiv.org/abs/2609.12639),
+accepted to the **NeurIPS 2026 Workshop (XAI4Science)**.
+
+---
+
+## Different steps, different evidence
+
+<div align="center">
+<img src="assets/teaser.png" width="480" alt="Three forecast steps of one forecast, each relying on a different part of the lookback window.">
+</div>
 
 Most time series (TS) explanation methods return a *single* importance vector, which assumes
 every predicted step depends on the *same* past values. That assumption does not hold: different
@@ -10,7 +36,11 @@ forecast steps read different parts of the lookback window.
 importance map. The explanation of a forecaster becomes a matrix `E ∈ R^(H × L)` — one row per
 forecast step, one column per lookback position — instead of a vector in `R^L`.
 
-<p align="center"><i>vector explanation&nbsp;&nbsp;<code>e ∈ R^L</code>&nbsp;&nbsp;→&nbsp;&nbsp;horizon-resolved matrix&nbsp;&nbsp;<code>E ∈ R^(H × L)</code></i></p>
+<div align="center">
+<img src="assets/matrix.png" width="820" alt="The explanation matrix E: one row per forecast step, compared with a single vector for the entire forecast.">
+
+*A forecaster reads the input and outputs H steps, and HRX returns one row of E per step.*
+</div>
 
 HRX is a **plug-in**: it attaches to any differentiable forecaster and never modifies the TS
 backbone.
@@ -26,6 +56,21 @@ HRX has three components, and each maps to code here.
 | **Estimator** | Fills the `H × L` matrix out of a trained forecaster. Batched backward calls keep the cost well under one pass per forecast step. | [`tsxai/methods/hrx.py`](tsxai/methods/hrx.py) |
 | **Evaluation protocol** | Scores a row by deleting the lookback positions it ranks highest and measuring how much *that one forecast step* moves. A shuffle control checks that a row belongs to its own step. | [`tsxai/eval/metrics.py`](tsxai/eval/metrics.py) |
 | **Rank criterion** | The participation ratio of the singular values of `E`. It says *before any deletion sweep* whether the horizon axis is worth resolving on a given series. | [`tsxai/methods/hrx.py`](tsxai/methods/hrx.py) |
+
+The evaluation protocol deletes the top-*k* lookback positions in two orders, by the step's own
+row `E[h]` and by the shared vector `Ē`, and the gap between the two error curves is the gain.
+
+<div align="center">
+<img src="assets/protocol.png" width="820" alt="Evaluation protocol: deletion by the step's own row versus by the shared vector, and the gain between the two error curves.">
+</div>
+
+On real benchmarks, the explanation matrix changes with both the dataset and the backbone.
+
+<div align="center">
+<img src="assets/examples.png" width="820" alt="Explanation matrices across different datasets and different backbones.">
+
+*Rows are forecast steps and columns are lookback positions.*
+</div>
 
 Supporting code:
 
@@ -146,11 +191,14 @@ pytest tests/
 
 ## Citation
 
+If you find this work useful, please cite the paper.
+
 ```bibtex
-@article{lee2026explaining,
+@inproceedings{lee2026explaining,
   title={Explaining Time Series Forecasting with Horizon-Resolved Attribution},
-  author={Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Kang, Junhyeok and Han, Sangjun and Yoo, Sungdong and Kim, Minjae and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and others},
-  journal={arXiv preprint arXiv:2609.12639},
+  author={Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Kang, Junhyeok and Han, Sangjun and Yoo, Sungdong and Kim, Minjae and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and Lee, Soonyoung and Ahn, Wonbin},
+  booktitle={NeurIPS 2026 Workshop on XAI4Science},
+  note={arXiv:2609.12639},
   year={2026}
 }
 ```
