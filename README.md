@@ -4,6 +4,7 @@
 
 **HRX: Horizon-Resolved eXplanation**
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-1f4e9c.svg)](https://arxiv.org/abs/2609.12639)
 [![NeurIPS 2026 Workshop](https://img.shields.io/badge/NeurIPS%202026%20Workshop-XAI4Science-7b2cbf.svg)](https://arxiv.org/abs/2609.12639)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.12639-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.12639)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-red.svg)](https://arxiv.org/pdf/2609.12639)
@@ -18,7 +19,7 @@ LG AI Research
 
 Official code for the paper
 [*Explaining Time Series Forecasting with Horizon-Resolved Attribution*](https://arxiv.org/abs/2609.12639),
-accepted to the **NeurIPS 2026 Workshop (XAI4Science)**.
+accepted to **ICLR 2027** and the **NeurIPS 2026 Workshop on XAI4Science**.
 
 ---
 
@@ -192,6 +193,17 @@ pytest tests/
 ## Citation
 
 If you find this work useful, please cite the paper.
+
+```bibtex
+@inproceedings{lee2027explaining,
+  title={Explaining Time Series Forecasting with Horizon-Resolved Attribution},
+  author={Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Kang, Junhyeok and Han, Sangjun and Yoo, Sungdong and Kim, Minjae and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and Lee, Soonyoung and Ahn, Wonbin},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
+}
+```
+
+An earlier version was presented at the NeurIPS 2026 Workshop on XAI4Science.
 
 ```bibtex
 @inproceedings{lee2026explaining,
